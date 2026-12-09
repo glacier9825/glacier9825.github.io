@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TheTradeDesk网站_程序化广告购买平台_独立DSP投放指南</title>
+<meta name="description" content="TheTradeDesk网站是面向品牌与代理商的程序化广告购买平台，提供独立DSP投放、智能竞价、跨屏触达与透明数据报表，帮助广告主高效连接全球优质流量。">
+<meta name="keywords" content="TheTradeDesk网站,程序化广告,独立DSP,广告投放平台">
+<meta name="author" content="TheTradeDesk网站">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.thetradedesk-site.example/">
+<meta property="og:title" content="TheTradeDesk网站_程序化广告购买平台_独立DSP投放指南">
+<meta property="og:description" content="TheTradeDesk网站是面向品牌与代理商的程序化广告购买平台，提供独立DSP投放、智能竞价、跨屏触达与透明数据报表。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --primary:#2f4bff;
+  --primary-dark:#1c2fa8;
+  --accent:#00c2a8;
+  --ink:#141a2e;
+  --ink-soft:#4a5270;
+  --line:#e2e6f2;
+  --bg:#f5f7ff;
+  --card:#ffffff;
+  --shadow:0 10px 30px rgba(29,42,110,.08);
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--primary);text-decoration:none;transition:color .2s ease}
+a:hover,a:focus-visible{color:var(--primary-dark);outline:none}
+a:focus-visible{text-decoration:underline}
+.container{width:min(1160px,92vw);margin:0 auto}
+.section{padding:72px 0}
+.section-head{max-width:760px;margin-bottom:38px}
+.eyebrow{
+  display:inline-block;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--primary);background:rgba(47,75,255,.09);padding:5px 14px;border-radius:999px;
+  font-weight:600;margin-bottom:14px;
+}
+h1{font-size:clamp(1.7rem,4.4vw,2.9rem);line-height:1.3;letter-spacing:-.01em}
+h2{font-size:clamp(1.35rem,2.8vw,2rem);line-height:1.35;margin-bottom:14px}
+h3{font-size:1.1rem;line-height:1.5;margin-bottom:8px}
+p{color:var(--ink-soft)}
+.lead{font-size:1.05rem}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:70px}
+.logo{
+  font-weight:800;font-size:1.18rem;letter-spacing:-.01em;color:var(--ink);
+  display:flex;align-items:center;gap:9px;white-space:nowrap;
+}
+.logo:hover{color:var(--primary)}
+.logo-dot{width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--primary),var(--accent));flex:none}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+.nav-links a{
+  display:block;padding:8px 13px;border-radius:9px;font-size:.92rem;color:var(--ink-soft);font-weight:500;
+  transition:background .2s ease,color .2s ease;
+}
+.nav-links a:hover{background:var(--bg);color:var(--primary)}
+.nav-cta{
+  background:var(--primary);color:#fff !important;padding:9px 18px !important;border-radius:10px;
+  font-weight:600 !important;
+}
+.nav-cta:hover{background:var(--primary-dark) !important;color:#fff !important}
+.menu-toggle{
+  display:none;background:none;border:1px solid var(--line);border-radius:10px;
+  width:42px;height:42px;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:4px;
+}
+.menu-toggle span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s ease,opacity .2s ease}
+.menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* Hero */
+.hero{
+  background:
+    radial-gradient(900px 420px at 88% -10%,rgba(0,194,168,.22),transparent 60%),
+    radial-gradient(700px 400px at 5% 10%,rgba(47,75,255,.16),transparent 62%),
+    linear-gradient(180deg,#ffffff,#f2f5ff);
+  border-bottom:1px solid var(--line);
+  padding:74px 0 84px;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1 span{background:linear-gradient(120deg,var(--primary),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin-top:18px;font-size:1.04rem;max-width:56ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{
+  display:inline-block;padding:12px 24px;border-radius:12px;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .2s ease,background .2s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 8px 20px rgba(47,75,255,.28)}
+.btn-primary:hover{background:var(--primary-dark);color:#fff}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:38px}
+.stat{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat b{display:block;font-size:1.35rem;color:var(--primary);letter-spacing:-.02em}
+.stat span{font-size:.8rem;color:var(--ink-soft)}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.float-card{
+  position:absolute;left:-18px;bottom:-22px;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:14px 18px;box-shadow:var(--shadow);max-width:230px;
+}
+.float-card b{color:var(--ink);font-size:.95rem;display:block}
+.float-card span{font-size:.78rem;color:var(--ink-soft)}
+.float-card .bar{height:6px;border-radius:4px;background:var(--line);margin-top:9px;overflow:hidden}
+.float-card .bar i{display:block;height:100%;width:82%;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:4px}
+
+/* Grid cards */
+.grid{display:grid;gap:22px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:rgba(47,75,255,.35)}
+.card-icon{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;
+  background:rgba(47,75,255,.1);color:var(--primary);margin-bottom:16px;
+}
+.card p{font-size:.92rem}
+
+/* Feature split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+.split img{border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.checklist{list-style:none;margin-top:20px;display:grid;gap:13px}
+.checklist li{display:flex;gap:12px;align-items:flex-start;font-size:.94rem;color:var(--ink-soft)}
+.checklist li::before{
+  content:"✓";flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(0,194,168,.15);color:#00967f;font-size:.78rem;font-weight:800;margin-top:2px;
+}
+
+/* Filter / search */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:26px}
+.search-box{position:relative;flex:1 1 280px;max-width:380px}
+.search-box input{
+  width:100%;padding:11px 42px 11px 16px;border-radius:12px;border:1px solid var(--line);
+  background:#fff;font-size:.92rem;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s;
+}
+.search-box input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(47,75,255,.14)}
+.search-box svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--ink-soft);fill:none;stroke-width:2}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);padding:7px 15px;border-radius:999px;
+  font-size:.84rem;cursor:pointer;transition:all .2s ease;font-weight:500;
+}
+.tag:hover{border-color:var(--primary);color:var(--primary)}
+.tag.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.empty-hint{
+  display:none;text-align:center;padding:34px;border:1px dashed var(--line);border-radius:14px;
+  color:var(--ink-soft);font-size:.92rem;background:#fff;
+}
+.empty-hint.show{display:block}
+
+/* Article list */
+.article-card{display:flex;gap:20px;align-items:flex-start;padding:24px}
+.article-card img{width:132px;height:96px;object-fit:cover;border-radius:12px;flex:none}
+.article-card h3{margin-bottom:6px}
+.article-card .meta{font-size:.78rem;color:#7a819c;margin-bottom:8px;display:flex;gap:12px;flex-wrap:wrap}
+.article-card p{font-size:.9rem;margin-bottom:12px}
+.mini-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:var(--ink-soft);
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;
+  transition:all .18s ease;
+}
+.icon-btn:hover{border-color:var(--primary);color:var(--primary)}
+.icon-btn.liked{background:rgba(255,64,129,.1);border-color:#ff4081;color:#d81b60}
+.icon-btn.saved{background:rgba(47,75,255,.1);border-color:var(--primary);color:var(--primary)}
+
+/* FAQ */
+.faq-item{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:18px 22px;cursor:pointer;
+  font-size:.97rem;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;gap:14px;align-items:center;
+}
+.faq-q:hover{color:var(--primary)}
+.faq-q .chev{transition:transform .25s ease;flex:none;color:var(--primary);font-size:1.1rem}
+.faq-item.open .faq-q .chev{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a p{padding:0 22px 18px;font-size:.9rem}
+.faq-item.open .faq-a{max-height:320px}
+
+/* CTA band */
+.cta-band{
+  background:linear-gradient(120deg,var(--primary-dark),var(--primary) 55%,#0aa9a0);
+  color:#fff;border-radius:22px;padding:52px 40px;display:grid;grid-template-columns:1.4fr auto;
+  gap:28px;align-items:center;box-shadow:0 18px 40px rgba(28,47,168,.28);
+}
+.cta-band h2{color:#fff;margin-bottom:10px}
+.cta-band p{color:rgba(255,255,255,.86);font-size:.95rem}
+.cta-band .btn{background:#fff;color:var(--primary-dark);box-shadow:none;white-space:nowrap}
+.cta-band .btn:hover{background:#eef1ff;color:var(--primary-dark)}
+
+/* Footer */
+.site-footer{background:#10162b;color:#b9c0da;padding:58px 0 26px;margin-top:20px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:34px}
+.site-footer h3{color:#fff;font-size:.95rem;margin-bottom:14px}
+.site-footer p{color:#9aa3c4;font-size:.88rem}
+.site-footer ul{list-style:none;display:grid;gap:9px}
+.site-footer ul a{color:#9aa3c4;font-size:.88rem}
+.site-footer ul a:hover{color:#fff}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.1);margin-top:38px;padding-top:20px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.8rem;color:#8790b3;
+}
+
+/* Toast & Modal & back-to-top */
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);background:var(--ink);color:#fff;
+  padding:12px 22px;border-radius:12px;font-size:.88rem;opacity:0;pointer-events:none;transition:all .3s ease;z-index:200;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(16,22,43,.55);display:none;align-items:center;justify-content:center;
+  padding:20px;z-index:150;
+}
+.modal-mask.show{display:flex}
+.modal{
+  background:#fff;border-radius:18px;max-width:460px;width:100%;padding:30px;box-shadow:0 24px 60px rgba(0,0,0,.3);
+  animation:pop .22s ease;
+}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.modal h3{margin-bottom:10px}
+.modal p{font-size:.9rem;margin-bottom:20px}
+.modal-close{
+  float:right;background:none;border:none;font-size:1.4rem;line-height:1;color:#8a91a8;cursor:pointer;
+}
+.modal-close:hover{color:var(--ink)}
+.to-top{
+  position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--primary);color:#fff;font-size:1.1rem;box-shadow:0 10px 24px rgba(47,75,255,.35);
+  opacity:0;pointer-events:none;transition:all .25s ease;z-index:100;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--primary-dark);transform:translateY(-3px)}
+
+/* Reveal on scroll */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .hero-visual{order:-1}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr;gap:28px}
+  .cta-band{grid-template-columns:1fr;padding:40px 28px}
+}
+@media (max-width:768px){
+  .section{padding:52px 0}
+  .nav-links{
+    position:absolute;top:70px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;
+    padding:14px 5vw 20px;border-bottom:1px solid var(--line);box-shadow:0 16px 30px rgba(20,26,46,.08);
+    display:none;gap:2px;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px 14px;border-radius:10px}
+  .menu-toggle{display:flex}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .article-card{flex-direction:column;gap:14px}
+  .article-card img{width:100%;height:170px}
+  .float-card{position:static;margin-top:14px;max-width:100%}
+  .footer-grid{grid-template-columns:1fr;gap:26px}
+  .toolbar{flex-direction:column;align-items:stretch}
+  .search-box{max-width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="logo" href="#top"><span class="logo-dot"></span>TheTradeDesk网站</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#platform">平台能力</a></li>
+      <li><a href="#solutions">解决方案</a></li>
+      <li><a href="#insights">行业洞察</a></li>
+      <li><a href="#faq">常见问题</a></li>
+      <li><a href="#contact" class="nav-cta">预约演示</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">独立 DSP · 程序化广告购买</span>
+        <h1>TheTradeDesk网站<br><span>让每一次广告投放都有据可依</span></h1>
+        <p class="lead">TheTradeDesk网站是面向品牌主、代理商与营销团队的独立程序化广告购买平台。从开放网络到联网电视，从智能竞价到透明数据报表，帮助广告主在复杂的媒体环境中建立可控、可衡量、可持续优化的投放体系。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">免费获取投放方案</a>
+          <a class="btn btn-ghost" href="#platform">了解平台能力</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>1.2 亿+</b><span>可触达月活设备</span></div>
+          <div class="stat"><b>98.6%</b><span>流量质量校验覆盖</span></div>
+          <div class="stat"><b>7×24</b><span>投放策略支持响应</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=880&q=80" alt="TheTradeDesk网站程序化广告投放数据看板界面展示" width="880" height="620" loading="eager">
+        <div class="float-card">
+          <b>实时竞价健康度</b>
+          <span>过去 24 小时竞价胜率稳定</span>
+          <div class="bar"><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Platform -->
+  <section class="section" id="platform">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">平台能力</span>
+        <h2>TheTradeDesk网站的四项核心能力</h2>
+        <p>程序化广告的价值不止于“买到量”，更在于“买得明白”。TheTradeDesk网站围绕流量、竞价、数据与协同四个环节，构建可持续优化的投放闭环。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <div class="card-icon">01</div>
+          <h3>全域流量接入</h3>
+          <p>覆盖展示广告、原生信息流、视频贴片、音频与联网电视等多元库存，TheTradeDesk网站以统一入口连接开放网络中的优质媒体资源，减少跨平台采购的碎片化成本。</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon">02</div>
+          <h3>智能竞价引擎</h3>
+          <p>基于实时出价与目标转化预估，系统在毫秒级完成价格判断。广告主可在 TheTradeDesk网站 设定目标 CPA、ROAS 或可见曝光，由算法在预算约束下自动寻找更优成交机会。</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon">03</div>
+          <h3>透明数据报表</h3>
+          <p>从曝光到转化，TheTradeDesk网站提供可下钻的报表维度。媒体成本、竞价价格、受众频次与转化路径在同一视图呈现，帮助团队快速定位投放波动的原因。</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon">04</div>
+          <h3>品牌安全与反欺诈</h3>
+          <p>投放前进行库存质量筛查，投放中持续监测异常流量。TheTradeDesk网站支持自定义黑白名单与可见性门槛，让品牌预算尽量流向真实、可读的广告环境。</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon">05</div>
+          <h3>跨屏频次管理</h3>
+          <p>同一用户在不同设备上的触达被统一计数。TheTradeDesk网站帮助广告主控制单人曝光频次，避免预算重复消耗，同时保留跨端归因所需的链路信息。</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon">06</div>
+          <h3>开放协作接口</h3>
+          <p>通过标准 API 与主流数据平台、监测工具对接，TheTradeDesk网站可融入既有营销技术栈，减少数据搬运，让投放、监测与归因在同一套口径下协同。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solutions -->
+  <section class="section" id="solutions" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container split">
+      <div class="reveal">
+        <span class="eyebrow">解决方案</span>
+        <h2>按业务目标组织投放，而不是按媒体位置</h2>
+        <p>TheTradeDesk网站将常见投放目标沉淀为可复用的策略模板。品牌曝光、新品拉新、电商转化与会员召回，都可以在清晰的目标定义下启动，并在运行中持续校准。</p>
+        <ul class="checklist">
+          <li>品牌曝光：以可见曝光与频次控制为核心指标，适配大促与品牌节点传播。</li>
+          <li>效果转化：围绕转化成本与回收周期，动态调整出价与受众分层。</li>
+          <li>新品拉新：结合相似人群扩展与兴趣标签，快速验证潜在客群规模。</li>
+          <li>会员召回：通过再营销人群包与跨屏识别，提升沉默用户的唤醒效率。</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=820&q=80" alt="营销团队使用 TheTradeDesk网站 分析程序化广告投放转化数据" width="820" height="560" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- Insights / filterable articles -->
+  <section class="section" id="insights">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">行业洞察</span>
+        <h2>关于程序化广告购买的实践笔记</h2>
+        <p>以下内容围绕 TheTradeDesk网站 的投放场景整理，覆盖出价策略、流量质量、跨屏归因与团队协作等常见议题，可结合自身业务阶段选择性阅读。</p>
+      </div>
+
+      <div class="toolbar reveal">
+        <div class="search-box">
+          <input type="search" id="articleSearch" placeholder="搜索洞察内容，如“出价”“归因”" aria-label="搜索行业洞察文章">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+        </div>
+        <div class="tags" id="tagFilters" role="group" aria-label="文章标签筛选">
+          <button class="tag active" data-tag="all">全部</button>
+          <button class="tag" data-tag="出价策略">出价策略</button>
+          <button class="tag" data-tag="流量质量">流量质量</button>
+          <button class="tag" data-tag="跨屏归因">跨屏归因</button>
+          <button class="tag" data-tag="团队协作">团队协作</button>
+        </div>
+      </div>
+
+      <div class="grid" id="articleList">
+        <article class="card article-card reveal" data-tag="出价策略" data-keywords="出价 竞价 cpa roas 预算">
+          <img src="https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=400&q=70" alt="TheTradeDesk网站智能出价策略与预算分配示意图" width="400" height="290" loading="lazy">
+          <div>
+            <div class="meta"><span>2026-11-18</span><span>出价策略</span><span>阅读约 6 分钟</span></div>
+            <h3>目标 CPA 出价为何在首周波动明显</h3>
+            <p>新计划启动初期，转化样本不足会让模型预估偏保守。TheTradeDesk网站 建议在观察期内保持预算稳定，避免频繁修改目标值，让系统积累足够的成交信号后再做结构调整。</p>
+            <div class="mini-actions">
+              <button class="icon-btn like-btn" data-count="42">♡ 有用 42</button>
+              <button class="icon-btn save-btn">☆ 收藏</button>
+              <button class="icon-btn share-btn" data-title="目标 CPA 出价为何在首周波动明显">↗ 分享</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card article-card reveal" data-tag="流量质量" data-keywords="流量 质量 反欺诈 可见性 品牌安全">
+          <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=400&q=70" alt="TheTradeDesk网站流量质量校验与品牌安全监测场景" width="400" height="290" loading="lazy">
+          <div>
+            <div class="meta"><span>2026-11-09</span><span>流量质量</span><span>阅读约 5 分钟</span></div>
+            <h3>可见性门槛设置：高一点还是稳一点</h3>
+            <p>提高可见性门槛能减少无效曝光，但也可能压缩可购库存。TheTradeDesk网站 支持按媒体分组设置不同门槛，用分层测试的方式找到成本与质量之间的平衡点。</p>
+            <div class="mini-actions">
+              <button class="icon-btn like-btn" data-count="37">♡ 有用 37</button>
+              <button class="icon-btn save-btn">☆ 收藏</button>
+              <button class="icon-btn share-btn" data-title="可见性门槛设置：高一点还是稳一点">↗ 分享</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card article-card reveal" data-tag="跨屏归因" data-keywords="跨屏 归因 设备 频次 转化路径">
+          <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=400&q=70" alt="TheTradeDesk网站跨屏归因与多设备转化路径分析" width="400" height="290" loading="lazy">
+          <div>
+            <div class="meta"><span>2026-10-27</span><span>跨屏归因</span><span>阅读约 7 分钟</span></div>
+            <h3>同一用户的多设备路径如何被识别</h3>
+            <p>手机看到广告、平板完成浏览、电脑下单，是常见的跨屏路径。TheTradeDesk网站 通过设备关联信号与频次合并，帮助广告主看清被单设备报表低估的触达价值。</p>
+            <div class="mini-actions">
+              <button class="icon-btn like-btn" data-count="58">♡ 有用 58</button>
+              <button class="icon-btn save-btn">☆ 收藏</button>
+              <button class="icon-btn share-btn" data-title="同一用户的多设备路径如何被识别">↗ 分享</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card article-card reveal" data-tag="团队协作" data-keywords="团队 协作 权限 报表 代理">
+          <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=400&q=70" alt="品牌与代理团队在 TheTradeDesk网站 协同管理投放账户" width="400" height="290" loading="lazy">
+          <div>
+            <div class="meta"><span>2026-10-15</span><span>团队协作</span><span>阅读约 4 分钟</span></div>
+            <h3>品牌与代理商如何共用一套投放视图</h3>
+            <p>权限分层与报表共享能显著降低沟通成本。TheTradeDesk网站 支持按账户、 campaign 与数据维度分配查看或编辑权限，让品牌方掌握全局，代理商专注执行。</p>
+            <div class="mini-actions">
+              <button class="icon-btn like-btn" data-count="29">♡ 有用 29</button>
+              <button class="icon-btn save-btn">☆ 收藏</button>
+              <button class="icon-btn share-btn" data-title="品牌与代理商如何共用一套投放视图">↗ 分享</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card article-card reveal" data-tag="出价策略" data-keywords="预算 消耗 节奏 大促 出价">
+          <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=400&q=70" alt="TheTradeDesk网站大促期间广告预算消耗节奏管理" width="400" height="290" loading="lazy">
+          <div>
+            <div class="meta"><span>2026-09-30</span><span>出价策略</span><span>阅读约 5 分钟</span></div>
+            <h3>大促前的预算节奏：匀速还是脉冲</h3>
+            <p>预热期适合匀速铺量积累人群，爆发期则可采用脉冲式加价抢占高峰库存。TheTradeDesk网站 的预算日程功能支持按小时分配消耗，减少大促首日过早花完预算的情况。</p>
+            <div class="mini-actions">
+              <button class="icon-btn like-btn" data-count="46">♡ 有用 46</button>
+              <button class="icon-btn save-btn">☆ 收藏</button>
+              <button class="icon-btn share-btn" data-title="大促前的预算节奏：匀速还是脉冲">↗ 分享</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="empty-hint" id="emptyHint">没有找到匹配的内容，试试其他关键词或切换标签。</div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" style="background:#fff;border-top:1px solid var(--line)">
+    <div class="container" style="max-width:880px">
+      <div class="section-head reveal">
+        <span class="eyebrow">常见问题</span>
+        <h2>关于 TheTradeDesk网站 的高频疑问</h2>
+        <p>整理自投放团队与品牌方的实际咨询，帮助你在接入前建立清晰预期。</p>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">TheTradeDesk网站适合什么规模的广告主？<span class="chev">＋</span></button>
+        <div class="faq-a"><p>从成长型品牌到大型代理商均可使用。月度预算较低时，建议聚焦单一目标与少量媒体分组，先验证转化效率；预算规模提升后，再逐步启用跨屏频次管理与多策略并行测试。</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">接入需要准备哪些数据与素材？<span class="chev">＋</span></button>
+        <div class="faq-a"><p>通常需要准备转化追踪代码、受众数据来源、广告素材与落地页。TheTradeDesk网站 提供标准对接说明，若已有监测工具，可通过接口同步转化事件，减少重复埋点。</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">平台如何保障品牌安全？<span class="chev">＋</span></button>
+        <div class="faq-a"><p>通过投放前库存筛查、投放中异常流量监测以及自定义黑白名单三层机制控制风险。广告主可设置可见性门槛与内容分类排除规则，让预算优先流向符合品牌调性的环境。</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">报表数据与第三方监测会不一致吗？<span class="chev">＋</span></button>
+        <div class="faq-a"><p>不同系统在归因窗口、去重逻辑与统计时区上存在差异，轻微偏差属于正常现象。建议在接入初期统一口径，并以同一归因窗口对比趋势而非绝对值。</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q" aria-expanded="false">如何开始一次小规模测试？<span class="chev">＋</span></button>
+        <div class="faq-a"><p>可先选择单一目标与一到两个媒体分组，设置明确的观察周期与止损线。TheTradeDesk网站 支持在测试期内快速复制策略，验证有效后再扩大预算与人群范围。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div>
+          <h2>让 TheTradeDesk网站 成为你的程序化广告购买中枢</h2>
+          <p>留下联系方式，获取针对行业与预算规模的投放建议。我们的策略团队将结合你的业务目标，梳理媒体组合、出价方式与数据监测方案。</p>
+        </div>
+        <button class="btn" id="openContact">预约演示</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>TheTradeDesk网站</h3>
+        <p>面向品牌与代理商的独立程序化广告购买平台，围绕流量、竞价、数据与协作构建透明可控的投放体系。</p>
+      </div>
+      <div>
+        <h3>平台</h3>
+        <ul>
+          <li><a href="#platform">平台能力</a></li>
+          <li><a href="#solutions">解决方案</a></li>
+          <li><a href="#insights">行业洞察</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>支持</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">预约演示</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系</h3>
+        <ul>
+          <li><a href="mailto:hello@thetradedesk-site.example">hello@thetradedesk-site.example</a></li>
+          <li><a href="tel:+8602100000000">+86 021 0000 0000</a></li>
+          <li><a href="#top">上海市静安区数字营销中心</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 TheTradeDesk网站 版权所有</span>
+      <span>程序化广告购买 · 独立 DSP · 透明投放</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="contactModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">预约 TheTradeDesk网站 演示</h3>
+    <p>请通过以下方式联系我们获取演示与投放建议：</p>
+    <p style="color:var(--ink);font-weight:600;margin-bottom:8px">hello@thetradedesk-site.example</p>
+    <p style="margin-bottom:0">工作日内 2 小时响应，提供针对行业与预算规模的初步方案。</p>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "TheTradeDesk网站",
+      "url": "https://www.thetradedesk-site.example/",
+      "description": "TheTradeDesk网站是面向品牌与代理商的程序化广告购买平台，提供独立DSP投放、智能竞价、跨屏触达与透明数据报表。",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "Organization",
+      "name": "TheTradeDesk网站",
+      "url": "https://www.thetradedesk-site.example/",
+      "description": "程序化广告购买平台，服务品牌主与营销代理商。",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "hello@thetradedesk-site.example",
+        "availableLanguage": ["zh-CN"]
+      }
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  // Mobile nav
+  var menuToggle = document.getElementById('menuToggle');
+  var navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuToggle.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && navLinks.classList.contains('open')){
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // Filter + search
+  var searchInput = document.getElementById('articleSearch');
+  var tagBtns = Array.prototype.slice.call(document.querySelectorAll('#tagFilters .tag'));
+  var articles = Array.prototype.slice.call(document.querySelectorAll('#articleList .article-card'));
+  var emptyHint = document.getElementById('emptyHint');
+  var currentTag = 'all';
+
+  function filterArticles(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    articles.forEach(function(card){
+      var tag = card.getAttribute('data-tag') || '';
+      var keywords = card.getAttribute('data-keywords') || '';
+      var text = (card.textContent || '').toLowerCase();
+      var tagOk = currentTag === 'all' || tag === currentTag;
+      var qOk = q === '' || text.indexOf(q) > -1 || keywords.toLowerCase().indexOf(q) > -1;
+      var ok = tagOk && qOk;
+      card.style.display = ok ? '' : 'none';
+      if(ok) visible++;
+    });
+    emptyHint.classList.toggle('show', visible === 0);
+  }
+
+  tagBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      tagBtns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      currentTag = btn.getAttribute('data-tag');
+      filterArticles();
+    });
+  });
+  searchInput.addEventListener('input', filterArticles);
+
+  // Like / save / share
+  articles.forEach(function(card){
+    var likeBtn = card.querySelector('.like-btn');
+    var saveBtn = card.querySelector('.save-btn');
+    var shareBtn = card.querySelector('.share-btn');
+
+    if(likeBtn){
+      likeBtn.addEventListener('click', function(){
+        var base = parseInt(likeBtn.getAttribute('data-count'), 10) || 0;
+        var liked = likeBtn.classList.toggle('liked');
+        var n = liked ? base + 1 : base;
+        likeBtn.textContent = (liked ? '♥' : '♡') + ' 有用 ' + n;
+        showToast(liked ? '已标记为有用' : '已取消标记');
+      });
+    }
+
+    if(saveBtn){
+      saveBtn.addEventListener('click', function(){
+        var saved = saveBtn.classList.toggle('saved');
+        saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+        showToast(saved ? '已收藏，稍后可在账户中查看' : '已取消收藏');
+      });
+    }
+
+    if(shareBtn){
+      shareBtn.addEventListener('click', function(){
+        var title = shareBtn.getAttribute('data-title') || 'TheTradeDesk网站';
+        var shareText = title + ' - TheTradeDesk网站';
+        if(navigator.share){
+          navigator.share({title: title, text: shareText, url: location.href}).catch(function(){});
+        } else if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(shareText + ' ' + location.href)
+            .then(function(){ showToast('链接已复制，可粘贴分享'); })
+            .catch(function(){ showToast('分享内容：' + shareText); });
+        } else {
+          showToast('分享内容：' + shareText);
+        }
+      });
+    }
+  });
+
+  // FAQ accordion
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+  faqItems.forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      faqItems.forEach(function(i){
+        i.classList.remove('open');
+        var b = i.querySelector('.faq-q');
+        if(b) b.setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  // Modal
+  var modal = document.getElementById('contactModal');
+  var openContact = document.getElementById('openContact');
+  var modalClose = document.getElementById('modalClose');
+  function closeModal(){ modal.classList.remove('show'); }
+  openContact.addEventListener('click', function(){ modal.classList.add('show'); });
+  modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  // Back to top
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive: true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+
+  // Reveal on scroll
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.12});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('visible'); });
+  }
+})();
+</script>
+</body>
+</html>
