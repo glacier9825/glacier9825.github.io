@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>扌臿辶畐_扌臿辶畐品牌文化_扌臿辶畐工艺美学</title>
+<meta name="description" content="扌臿辶畐品牌官方网站，介绍扌臿辶畐的品牌理念、工艺细节、产品系列与文化生活方式，了解扌臿辶畐背后的审美与坚持。">
+<meta name="keywords" content="扌臿辶畐,扌臿辶畐品牌,扌臿辶畐文化,扌臿辶畐工艺,扌臿辶畐美学">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --primary:#1f5f5b;
+  --primary-dark:#14403d;
+  --primary-light:#3d8b84;
+  --accent:#d98b4a;
+  --accent-soft:#f3e2cf;
+  --ink:#1d2b2a;
+  --ink-soft:#4a5f5d;
+  --bg:#f4f8f7;
+  --card:#ffffff;
+  --line:#d8e5e2;
+  --shadow:0 8px 24px rgba(20,64,61,.08);
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.75;font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--primary);text-decoration:none}
+a:hover,a:focus{color:var(--accent);text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.container{width:92%;max-width:1180px;margin:0 auto}
+
+/* Header */
+header{position:sticky;top:0;z-index:100;background:rgba(244,248,247,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;padding:.7rem 0;gap:1rem}
+.logo{font-size:1.35rem;font-weight:800;letter-spacing:.08em;color:var(--primary-dark)}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:1.4rem;list-style:none;align-items:center}
+.nav-links a{font-size:.95rem;font-weight:500;color:var(--ink-soft);transition:color .2s}
+.nav-links a:hover{color:var(--primary);text-decoration:none}
+.nav-toggle{display:none;background:none;border:2px solid var(--primary);color:var(--primary);border-radius:8px;padding:.35rem .6rem;font-size:1.1rem;cursor:pointer}
+
+/* Hero */
+.hero{padding:3.6rem 0 3rem;background:linear-gradient(140deg,#eaf3f1 0%,#f7efe4 100%);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center}
+.hero h1{font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.35;letter-spacing:.02em;color:var(--primary-dark);margin-bottom:1rem}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--ink-soft);font-size:1.02rem;margin-bottom:1.4rem;max-width:34em}
+.hero-actions{display:flex;gap:.9rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.7rem 1.5rem;border-radius:999px;font-weight:600;font-size:.95rem;transition:transform .2s,box-shadow .2s,background .2s;border:2px solid transparent;cursor:pointer}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:var(--shadow);color:#fff;text-decoration:none}
+.btn-ghost{border-color:var(--primary);color:var(--primary);background:transparent}
+.btn-ghost:hover{background:var(--primary);color:#fff;text-decoration:none}
+.hero-figure{position:relative}
+.hero-figure img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover}
+.hero-badge{position:absolute;bottom:-14px;left:-10px;background:var(--accent);color:#fff;font-size:.82rem;padding:.45rem .9rem;border-radius:999px;font-weight:600;box-shadow:var(--shadow)}
+
+/* Stats strip */
+.stats{background:var(--primary-dark);color:#eaf3f1;padding:1.6rem 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.stats-grid strong{display:block;font-size:1.6rem;color:#fff;letter-spacing:.03em}
+.stats-grid span{font-size:.85rem;opacity:.85}
+
+/* Section generic */
+section{padding:3.4rem 0}
+.sec-head{max-width:44rem;margin-bottom:2rem}
+.sec-head .tag{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--accent);text-transform:uppercase;margin-bottom:.5rem}
+.sec-head h2{font-size:clamp(1.4rem,2.8vw,2rem);color:var(--primary-dark);line-height:1.4;margin-bottom:.7rem}
+.sec-head p{color:var(--ink-soft)}
+
+/* Cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 2px 8px rgba(20,64,61,.04);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-body{padding:1.2rem 1.25rem 1.4rem}
+.card-body h3{font-size:1.08rem;color:var(--primary-dark);margin-bottom:.5rem}
+.card-body p{font-size:.92rem;color:var(--ink-soft)}
+
+/* Split feature */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.split h2{font-size:clamp(1.4rem,2.6vw,1.9rem);color:var(--primary-dark);margin-bottom:1rem}
+.split p{color:var(--ink-soft);margin-bottom:.9rem}
+.feature-list{list-style:none;display:grid;gap:.6rem;margin-top:1rem}
+.feature-list li{padding-left:1.6rem;position:relative;color:var(--ink-soft);font-size:.95rem}
+.feature-list li::before{content:"◆";position:absolute;left:0;color:var(--accent);font-size:.7rem;top:.45rem}
+
+/* Filter / search */
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1.6rem;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:.9rem 1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);padding:.4rem .95rem;border-radius:999px;font-size:.85rem;cursor:pointer;transition:all .2s}
+.chip:hover{border-color:var(--primary-light);color:var(--primary)}
+.chip.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.search-box{margin-left:auto;display:flex;align-items:center;gap:.5rem}
+.search-box input{border:1.5px solid var(--line);border-radius:999px;padding:.45rem 1rem;font-size:.9rem;color:var(--ink);min-width:190px;background:#fff}
+.search-box input:focus{border-color:var(--primary-light);outline:none;box-shadow:0 0 0 3px rgba(61,139,132,.15)}
+.no-result{display:none;text-align:center;color:var(--ink-soft);padding:2rem;font-size:.95rem}
+
+/* Article / news list */
+.news-list{display:grid;gap:1.1rem}
+.news-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.5rem;display:flex;gap:1.3rem;align-items:flex-start;transition:border-color .2s,box-shadow .2s}
+.news-item:hover{border-color:var(--primary-light);box-shadow:var(--shadow)}
+.news-date{flex-shrink:0;background:var(--accent-soft);color:#8a4e18;border-radius:10px;padding:.5rem .7rem;text-align:center;font-weight:700;font-size:.8rem;line-height:1.3;min-width:62px}
+.news-date strong{display:block;font-size:1.25rem;color:#7a4412}
+.news-body h3{font-size:1.05rem;margin-bottom:.35rem;color:var(--primary-dark)}
+.news-body p{font-size:.9rem;color:var(--ink-soft)}
+.news-actions{display:flex;gap:1.2rem;margin-top:.8rem;align-items:center}
+.act-btn{background:none;border:none;font-size:.85rem;color:var(--ink-soft);cursor:pointer;display:inline-flex;gap:.35rem;align-items:center;padding:.2rem .3rem;border-radius:6px;transition:color .2s,background .2s}
+.act-btn:hover{color:var(--primary);background:#eaf3f1}
+.act-btn.liked{color:var(--accent);font-weight:700}
+.act-btn.saved{color:var(--primary);font-weight:700}
+.act-btn.reported{color:#b23b3b}
+
+/* FAQ */
+.faq{display:grid;gap:.8rem;max-width:820px}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:1.05rem 1.3rem;font-size:1rem;font-weight:600;color:var(--primary-dark);display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:1rem;font-family:inherit}
+.faq-q:hover{background:#eef6f4}
+.faq-q .sign{color:var(--accent);font-size:1.25rem;transition:transform .25s;flex-shrink:0}
+.faq-item.open .faq-q .sign{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.3rem}
+.faq-a p{padding-bottom:1.1rem;color:var(--ink-soft);font-size:.94rem}
+.faq-item.open .faq-a{max-height:340px}
+
+/* CTA */
+.cta{background:linear-gradient(130deg,var(--primary) 0%,var(--primary-dark) 100%);color:#eaf3f1;border-radius:var(--radius);padding:2.6rem 2rem;display:flex;flex-wrap:wrap;gap:1.4rem;justify-content:space-between;align-items:center}
+.cta h2{font-size:clamp(1.3rem,2.6vw,1.8rem);color:#fff;margin-bottom:.4rem}
+.cta p{font-size:.95rem;opacity:.9}
+.cta .btn-ghost{border-color:#fff;color:#fff}
+.cta .btn-ghost:hover{background:#fff;color:var(--primary-dark)}
+
+/* Footer */
+footer{background:#12302e;color:#c8dedb;padding:2.8rem 0 1.6rem;margin-top:1rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+footer h4{color:#fff;font-size:1rem;margin-bottom:.9rem;letter-spacing:.04em}
+footer ul{list-style:none;display:grid;gap:.5rem}
+footer a{color:#c8dedb;font-size:.9rem}
+footer a:hover{color:var(--accent)}
+.foot-brand p{font-size:.88rem;opacity:.78;max-width:22em}
+.foot-bottom{border-top:1px solid rgba(200,222,219,.16);margin-top:2rem;padding-top:1.2rem;text-align:center;font-size:.82rem;opacity:.7}
+
+/* Back to top & toast */
+.back-top{position:fixed;right:1.1rem;bottom:1.3rem;width:46px;height:46px;border-radius:50%;background:var(--primary);color:#fff;border:none;font-size:1.2rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .3s,transform .2s;z-index:120}
+.back-top.show{opacity:1;pointer-events:auto}
+.back-top:hover{transform:translateY(-3px);background:var(--primary-dark)}
+.toast{position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);background:#12302e;color:#fff;padding:.65rem 1.3rem;border-radius:999px;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:200;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:1.4rem}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-links{position:absolute;top:100%;left:0;right:0;background:#f4f8f7;flex-direction:column;gap:0;border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0}
+  .nav-links.open{max-height:340px}
+  .nav-links li{width:100%;border-top:1px solid var(--line)}
+  .nav-links a{display:block;padding:.9rem 6%}
+  .nav-toggle{display:block}
+  .hero-grid{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:1fr}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{width:100%}
+  .news-item{flex-direction:column;gap:.8rem}
+  .news-date{display:flex;gap:.4rem;align-items:baseline}
+  .cta{padding:2rem 1.4rem}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:2.4rem 0}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="container nav-wrap">
+    <div class="logo">扌臿辶畐<span>·</span>官方</div>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航菜单" aria-expanded="false">☰ 菜单</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">品牌理念</a></li>
+      <li><a href="#craft">工艺细节</a></li>
+      <li><a href="#series">产品系列</a></li>
+      <li><a href="#story">品牌故事</a></li>
+      <li><a href="#news">资讯动态</a></li>
+      <li><a href="#faq">常见问答</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <h1>扌臿辶畐：以<em>手工之稳</em>，行<em>远路之美</em></h1>
+        <p>扌臿辶畐诞生于对器物与日常的重新注视。我们相信一件被反复触摸的物件，会记住使用者的节奏。扌臿辶畐以手作为核，以耐用的材料与克制的设计，让每一次拿起与放下都成为安稳的瞬间。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#series">浏览产品系列</a>
+          <a class="btn btn-ghost" href="#craft">了解工艺细节</a>
+        </div>
+      </div>
+      <div class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=70" alt="扌臿辶畐品牌手工器物在木桌光影中的静物展示">
+        <div class="hero-badge">专注手作与耐用设计</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="container stats-grid">
+      <div><strong>18 年</strong><span>扌臿辶畐工艺积累</span></div>
+      <div><strong>120+</strong><span>道工序打磨</span></div>
+      <div><strong>36 城</strong><span>线下体验合作</span></div>
+      <div><strong>4.9 分</strong><span>用户综合好评</span></div>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="sec-head">
+        <span class="tag">Brand Idea</span>
+        <h2>扌臿辶畐的品牌理念：稳、远、耐</h2>
+        <p>扌臿辶畐不追逐短暂的热闹，而把注意力放在“用得久”这件事上。手作意味着不确定，也意味着独一无二；扌臿辶畐在所有不确定里，选择相信时间。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=700&q=70" alt="扌臿辶畐工匠双手打磨材料的工作台场景">
+          <div class="card-body">
+            <h3>手作之稳</h3>
+            <p>扌臿辶畐的每件作品都经过多道手工工序，师傅以掌心判断厚薄，用指节确认弧度。稳定不是机械的重复，而是熟练者对细节的持续关注。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1509395062183-67c5ad6faff9?auto=format&fit=crop&w=700&q=70" alt="扌臿辶畐品牌选用的天然材料纹理特写">
+          <div class="card-body">
+            <h3>材料之真</h3>
+            <p>扌臿辶畐坚持使用可追溯来源的天然材料，保留纹理与手感上的差异。我们相信真实的材料会呼吸，也会随着使用留下属于你的痕迹。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=700&q=70" alt="扌臿辶畐品牌线下空间中陈列的器物与灯光">
+          <div class="card-body">
+            <h3>生活之远</h3>
+            <p>扌臿辶畐希望作品能陪伴日常的长路：通勤、旅行、加班、闲坐。器物不喧哗，却在每一天里安静地提供秩序与确定感。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Craft -->
+  <section id="craft" style="background:#eef6f4">
+    <div class="container split">
+      <img src="https://images.unsplash.com/photo-1526045478516-99145907023c?auto=format&fit=crop&w=900&q=70" alt="扌臿辶畐工艺细节中的缝线与边角处理">
+      <div>
+        <div class="sec-head" style="margin-bottom:1rem">
+          <span class="tag">Craft</span>
+          <h2>扌臿辶畐的工艺细节</h2>
+        </div>
+        <p>扌臿辶畐把工艺拆成可以讲述的步骤：选料、裁切、打磨、缝制、定型、检验。每一步都有明确的判断标准，也允许手作留下轻微的人味。</p>
+        <p>在扌臿辶畐的工坊里，一件作品平均要经过 120 道以上工序。边角需要反复打磨至不刮手，缝线要保持均匀张力，结构要在长期使用后依然稳定。</p>
+        <ul class="feature-list">
+          <li>扌臿辶畐专属打磨流程，边角圆润不留毛刺</li>
+          <li>手工缝制与加固节点，提升长期耐用性</li>
+          <li>天然材料自然养护建议，延长使用年限</li>
+          <li>每件作品出厂前由师傅逐件检验记录</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Series -->
+  <section id="series">
+    <div class="container">
+      <div class="sec-head">
+        <span class="tag">Series</span>
+        <h2>扌臿辶畐产品系列</h2>
+        <p>不同系列对应不同的日常场景：随身、居家、出行。使用下方标签或搜索框，快速找到适合你的扌臿辶畐作品。</p>
+      </div>
+      <div class="toolbar">
+        <div class="chips" id="chips">
+          <button class="chip active" data-cat="all">全部</button>
+          <button class="chip" data-cat="carry">随身系列</button>
+          <button class="chip" data-cat="home">居家系列</button>
+          <button class="chip" data-cat="travel">出行系列</button>
+        </div>
+        <div class="search-box">
+          <input type="search" id="seriesSearch" placeholder="搜索扌臿辶畐作品…" aria-label="搜索扌臿辶畐产品">
+        </div>
+      </div>
+      <div class="grid-3" id="seriesGrid">
+        <article class="card" data-cat="carry" data-name="扌臿辶畐随身皮夹">
+          <img src="https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=700&q=70" alt="扌臿辶畐随身系列手工皮夹">
+          <div class="card-body">
+            <h3>随身系列 · 手作皮夹</h3>
+            <p>厚度控制在顺手可握的范围，卡位与钞位分区清晰。扌臿辶畐以柔韧皮料与手工磨边，让使用越久越贴合手形。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="carry" data-name="扌臿辶畐钥匙扣">
+          <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=70" alt="扌臿辶畐随身系列金属与皮料钥匙扣">
+          <div class="card-body">
+            <h3>随身系列 · 黄铜钥匙扣</h3>
+            <p>黄铜件随使用逐渐形成温润包浆，搭配扌臿辶畐手工皮环，轻巧耐用，适合每日通勤随身携带。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="home" data-name="扌臿辶畐家居托盘">
+          <img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&w=700&q=70" alt="扌臿辶畐居家系列木质托盘">
+          <div class="card-body">
+            <h3>居家系列 · 实木托盘</h3>
+            <p>用于玄关收纳钥匙与腕表，或作为茶席承托。扌臿辶畐保留木料自然纹理，每一件的色泽都不重复。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="home" data-name="扌臿辶畐桌面收纳">
+          <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=700&q=70" alt="扌臿辶畐居家系列桌面收纳器物">
+          <div class="card-body">
+            <h3>居家系列 · 桌面收纳盒</h3>
+            <p>为笔具、线材、小物留出秩序。扌臿辶畐以模块化分层结构，让桌面收拾变得简单而自然。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="travel" data-name="扌臿辶畐旅行包">
+          <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=70" alt="扌臿辶畐出行系列手工旅行包">
+          <div class="card-body">
+            <h3>出行系列 · 手作旅行包</h3>
+            <p>耐磨面料搭配扌臿辶畐加固提手，短途出行与日常通勤兼顾，容量经过反复调整，实用而不笨重。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="travel" data-name="扌臿辶畐随身水杯套">
+          <img src="https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=700&q=70" alt="扌臿辶畐出行系列水杯保护套">
+          <div class="card-body">
+            <h3>出行系列 · 杯具保护套</h3>
+            <p>为随身杯具提供缓冲与防滑，扌臿辶畐手工缝线收边，久用不易变形，是旅途里安静的小配件。</p>
+          </div>
+        </article>
+      </div>
+      <p class="no-result" id="noResult">没有找到匹配的扌臿辶畐作品，试试其他关键词。</p>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section id="story" style="background:#fff">
+    <div class="container split">
+      <div>
+        <div class="sec-head" style="margin-bottom:1rem">
+          <span class="tag">Story</span>
+          <h2>扌臿辶畐的品牌故事</h2>
+        </div>
+        <p>扌臿辶畐最初只是一间不足二十平方米的小工坊。最早的师傅习惯在工作结束后，把手里的半成品摆成一排，逐一检查边角与手感。那种“慢一点、稳一点”的习惯，后来变成了扌臿辶畐的方法论。</p>
+        <p>今天，扌臿辶畐依旧保持小批量制作节奏。我们不做无限扩张的订单，而是把每一批作品的完成度放在第一位。扌臿辶畐希望在这个讲求速度的时代，保留一种可以传下去的耐用。</p>
+        <p>许多用户会在多年后带着使用痕迹明显的扌臿辶畐作品回到门店，讲述它们去过的地方。这些故事让扌臿辶畐确认：器物真正的价值，是在陪伴中生长出来的。</p>
+        <a class="btn btn-ghost" href="#news" style="margin-top:.6rem">查看更多品牌动态</a>
+      </div>
+      <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=70" alt="扌臿辶畐工坊内师傅整理成品的品牌故事场景">
+    </div>
+  </section>
+
+  <!-- News -->
+  <section id="news">
+    <div class="container">
+      <div class="sec-head">
+        <span class="tag">Journal</span>
+        <h2>扌臿辶畐资讯动态</h2>
+        <p>工坊手记、材料观察、线下活动与用户故事，记录扌臿辶畐正在发生的日常。点击点赞、收藏或复制分享链接，把喜欢的内容留下。</p>
+      </div>
+      <div class="news-list">
+        <article class="news-item">
+          <div class="news-date"><strong>12</strong>月</div>
+          <div class="news-body">
+            <h3>扌臿辶畐冬季养护指南发布</h3>
+            <p>针对低温环境下的材料状态，扌臿辶畐整理了一份日常养护建议，涵盖清洁、存放与定期检查的要点，帮助作品在干燥季节保持稳定手感。</p>
+            <div class="news-actions">
+              <button class="act-btn like-btn" data-base="128"><span>♥</span> <span class="num">128</span></button>
+              <button class="act-btn save-btn"><span>☆</span> <span class="save-text">收藏</span></button>
+              <button class="act-btn copy-btn" data-link="https://example.com/journal/care">⧉ 复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><strong>26</strong>11月</div>
+          <div class="news-body">
+            <h3>扌臿辶畐第 36 城体验点开放</h3>
+            <p>新增体验点延续扌臿辶畐一贯的空间语言：原木、暖光与可触摸的陈列。到场可体验打磨与缝制环节，了解扌臿辶畐工艺的实际手感。</p>
+            <div class="news-actions">
+              <button class="act-btn like-btn" data-base="96"><span>♥</span> <span class="num">96</span></button>
+              <button class="act-btn save-btn"><span>☆</span> <span class="save-text">收藏</span></button>
+              <button class="act-btn copy-btn" data-link="https://example.com/journal/city36">⧉ 复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><strong>08</strong>11月</div>
+          <div class="news-body">
+            <h3>材料观察：天然皮的呼吸感</h3>
+            <p>扌臿辶畐材料团队分享了对天然皮料使用状态的观察。随着时间推移，表面会形成自然的柔光与细微纹理，这是材料与使用者共同完成的记录。</p>
+            <div class="news-actions">
+              <button class="act-btn like-btn" data-base="215"><span>♥</span> <span class="num">215</span></button>
+              <button class="act-btn save-btn"><span>☆</span> <span class="save-text">收藏</span></button>
+              <button class="act-btn copy-btn" data-link="https://example.com/journal/material">⧉ 复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><strong>19</strong>10月</div>
+          <div class="news-body">
+            <h3>扌臿辶畐旧物修复计划报名开启</h3>
+            <p>面向使用两年以上的扌臿辶畐作品，提供边角整理与结构检查服务。修复不是让旧物变新，而是让它继续陪伴更长的路。</p>
+            <div class="news-actions">
+              <button class="act-btn like-btn" data-base="167"><span>♥</span> <span class="num">167</span></button>
+              <button class="act-btn save-btn"><span>☆</span> <span class="save-text">收藏</span></button>
+              <button class="act-btn copy-btn" data-link="https://example.com/journal/repair">⧉ 复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="background:#eef6f4">
+    <div class="container">
+      <div class="sec-head">
+        <span class="tag">FAQ</span>
+        <h2>关于扌臿辶畐常见问答</h2>
+        <p>整理用户最常提出的问题，帮助你更清楚地了解扌臿辶畐的材料、养护与服务。点击问题即可展开答案。</p>
+      </div>
+      <div class="faq" id="faqBox">
+        <div class="faq-item">
+          <button class="faq-q">扌臿辶畐的作品为什么强调手工？<span class="sign">+</span></button>
+          <div class="faq-a"><p>扌臿辶畐认为手工能保留对细节的判断力。机器可以保证一致性，而手工能在边角、缝线与收口处留下更贴合使用的处理，让作品在长期使用中更稳定。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">扌臿辶畐的材料如何养护？<span class="sign">+</span></button>
+          <div class="faq-a"><p>日常避免长时间暴晒与浸泡，清洁时用柔软干布轻拭。天然材料出现轻微色差与纹理变化属于正常现象，定期通风存放即可保持状态，扌臿辶畐也会提供养护建议。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">扌臿辶畐是否提供修复服务？<span class="sign">+</span></button>
+          <div class="faq-a"><p>是的。扌臿辶畐面向使用较久的作品提供结构检查与边角整理服务，具体可根据作品状态评估。我们更希望延长使用年限，而不是鼓励频繁更换。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">如何辨别扌臿辶畐正品？<span class="sign">+</span></button>
+          <div class="faq-a"><p>扌臿辶畐作品均附有编号与工艺说明卡，可通过官方渠道核对。正品的缝线张力、边角处理与材料手感具有稳定特征，建议在授权体验点购买。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">扌臿辶畐适合作为礼物吗？<span class="sign">+</span></button>
+          <div class="faq-a"><p>适合。扌臿辶畐提供简洁包装与手写卡片服务，适合送给重视日常质感的朋友。器物不张扬，却能在使用中持续被记起。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding-top:0">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <h2>与扌臿辶畐一起，把日常用得更久</h2>
+          <p>订阅扌臿辶畐品牌通讯，获取新品预告、工艺手记与线下体验邀请。</p>
+        </div>
+        <div style="display:flex;gap:.8rem;flex-wrap:wrap">
+          <a class="btn btn-primary" href="#series">查看产品系列</a>
+          <a class="btn btn-ghost" href="#about">了解品牌理念</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <h4>扌臿辶畐</h4>
+        <p>扌臿辶畐以手作为核，专注耐用器物与克制设计，让每一次拿起与放下都成为安稳的瞬间。</p>
+      </div>
+      <div>
+        <h4>品牌</h4>
+        <ul>
+          <li><a href="#about">品牌理念</a></li>
+          <li><a href="#craft">工艺细节</a></li>
+          <li><a href="#story">品牌故事</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <ul>
+          <li><a href="#series">随身系列</a></li>
+          <li><a href="#series">居家系列</a></li>
+          <li><a href="#series">出行系列</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>支持</h4>
+        <ul>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#news">资讯动态</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 扌臿辶畐 品牌官方网站 · 保留所有权利 · 页面内容仅作品牌展示</div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* Mobile nav */
+  var toggle=document.getElementById('navToggle');
+  var links=document.getElementById('navLinks');
+  toggle.addEventListener('click',function(){
+    var open=links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+    toggle.textContent=open?'✕ 关闭':'☰ 菜单';
+  });
+  links.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.textContent='☰ 菜单';
+    }
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2000);
+  }
+
+  /* Filter + search */
+  var chips=document.querySelectorAll('#chips .chip');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#seriesGrid .card'));
+  var searchInput=document.getElementById('seriesSearch');
+  var noResult=document.getElementById('noResult');
+  var activeCat='all';
+
+  function applyFilter(){
+    var kw=(searchInput.value||'').trim().toLowerCase();
+    var shown=0;
+    cards.forEach(function(card){
+      var catOk=(activeCat==='all'||card.dataset.cat===activeCat);
+      var name=(card.dataset.name||'').toLowerCase();
+      var text=card.textContent.toLowerCase();
+      var kwOk=!kw||name.indexOf(kw)>-1||text.indexOf(kw)>-1;
+      if(catOk&&kwOk){card.style.display='';shown++;}
+      else{card.style.display='none';}
+    });
+    noResult.style.display=shown===0?'block':'none';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      activeCat=chip.dataset.cat;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input',applyFilter);
+
+  /* Like */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var base=parseInt(btn.dataset.base,10);
+      var numEl=btn.querySelector('.num');
+      var liked=btn.classList.toggle('liked');
+      numEl.textContent=liked?base+1:base;
+      showToast(liked?'已点赞，感谢支持扌臿辶畐':'已取消点赞');
+    });
+  });
+
+  /* Save */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var saved=btn.classList.toggle('saved');
+      btn.querySelector('.save-text').textContent=saved?'已收藏':'收藏';
+      btn.querySelector('span').textContent=saved?'★':'☆';
+      showToast(saved?'已收藏该条扌臿辶畐资讯':'已取消收藏');
+    });
+  });
+
+  /* Copy link */
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var link=btn.dataset.link;
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(function(){
+          showToast('链接已复制，可分享给朋友');
+        }).catch(function(){
+          showToast('复制失败，请手动复制链接');
+        });
+      }else{
+        var ta=document.createElement('textarea');
+        ta.value=link;document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');showToast('链接已复制，可分享给朋友');}
+        catch(err){showToast('复制失败，请手动复制链接');}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  /* FAQ */
+  document.querySelectorAll('#faqBox .faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.parentElement;
+      var isOpen=item.classList.contains('open');
+      document.querySelectorAll('#faqBox .faq-item').forEach(function(it){it.classList.remove('open');});
+      if(!isOpen){item.classList.add('open');}
+    });
+  });
+
+  /* Back to top */
+  var backTop=document.getElementById('backTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){backTop.classList.add('show');}
+    else{backTop.classList.remove('show');}
+  },{passive:true});
+  backTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Brand",
+  "name":"扌臿辶畐",
+  "alternateName":"扌臿辶畐官方",
+  "description":"扌臿辶畐品牌官方网站，介绍扌臿辶畐的品牌理念、工艺细节、产品系列与文化生活方式。",
+  "url":"https://example.com/",
+  "slogan":"以手工之稳，行远路之美",
+  "foundingDate":"2008",
+  "areaServed":"CN",
+  "knowsAbout":["手作工艺","耐用设计","天然材料","日常器物"],
+  "subjectOf":{
+    "@type":"WebSite",
+    "name":"扌臿辶畐品牌官方网站",
+    "url":"https://example.com/",
+    "inLanguage":"zh-CN"
+  }
+}
+</script>
+
+</body>
+</html>
